@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qalereya | Huseyn Valiyev</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- DİZAYN (Portfolio ilə eyni) --- */
+        :root {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #e2e8f0;
+            --accent: #38bdf8;
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); }
+        a { text-decoration: none; color: inherit; }
+
+        /* HEADER */
+        header {
+            padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fff; }
+        .back-btn {
+            padding: 8px 20px; border: 1px solid var(--accent); color: var(--accent);
+            border-radius: 20px; transition: 0.3s; font-size: 0.9rem;
+        }
+        .back-btn:hover { background: var(--accent); color: #fff; }
+
+        /* GALLERY GRID */
+        .gallery-section { padding: 50px 5%; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h1 { font-size: 2.5rem; margin-bottom: 10px; } 
+        .section-title span { color: var(--accent); }
+        .section-title p { color: #94a3b8; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARD STYLE */
+        .insta-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            group: ;
+        }
+
+        .insta-card:hover {
+            transform: translateY(-7px);
+            border-color: #E1306C; /* Instagram Rəngi */
+            box-shadow: 0 10px 20px rgba(225, 48, 108, 0.2);
+        }
+
+        /* Şəkil Hissəsi */
+        .card-img {
+            width: 100%;
+            height: 300px; /* Bütün kartlar eyni hündürlükdə olsun */
+            position: relative;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Şəkli qutuya tam otuzdurur */
+        }
+
+        /* Overlay (Üzərinə gələndə çıxan effekt) */
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: 0.3s;
+        }
+        .insta-card:hover .overlay { opacity: 1; }
+        .overlay i { font-size: 3rem; color: #fff; }
+
+        /* Card Content */
+        .card-content { padding: 20px; }
+        .card-content p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 15px; line-height: 1.5; }
+        
+        .card-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.85rem; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+        .card-footer span i { margin-right: 5px; color: var(--accent); }
+
+        /* Link (Bütün kartı kliklənən edir) */
+        .card-link {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Qalereya<span>.SMM</span></div>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Ana Səhifə</a>
+    </header>
+
+    <section class="gallery-section">
+        <div class="section-title">
+            <h1>Vizual <span>Portfolio</span></h1>
+            <p>Instagram səhifəm üçün hazırladığım seçilmiş postlar və kreativ işlər.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="insta-card">
+                <a href="https://www.instagram.com/p/DRq9KI2iP03/?img_index=1" target="_blank" class="card-link"></a>
+                
+                <div class="card-img">
+                    <img src="./10.jpg" alt="Post 1">
+                    <div class="overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                
+                <div class="card-content">
+                    <p>Postu görmək üçün klik et.</p>
+                    <div class="card-footer">
+                        <span><i class="far fa-heart"></i> Bax</span>
+                        <span>Instagram &rarr;</span>
+                    </div>
+                </div>
+            </div>
+            <div class="insta-card">
+                <a href="https://www.instagram.com/p/DRq9KI2iP03/?img_index=2" target="_blank" class="card-link"></a>
+                
+                <div class="card-img">
+                    <img src="./1.jpg" alt="Post 1">
+                    <div class="overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                
+                <div class="card-content">
+                    <p>Postu görmək üçün klik et.</p>
+                    <div class="card-footer">
+                        <span><i class="far fa-heart"></i> Bax</span>
+                        <span>Instagram &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insta-card">
+                <a href="https://www.instagram.com/p/DRq9KI2iP03/?img_index=3" target="_blank" class="card-link"></a>
+                <div class="card-img">
+                    <img src="./3.jpg" alt="Post 2">
+                    <div class="overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="card-content">
+                    <p>Postu görmək üçün klik et.</p>
+                    <div class="card-footer">
+                        <span><i class="far fa-heart"></i> Bax</span>
+                        <span>Instagram &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insta-card">
+                <a href="https://www.instagram.com/p/DRq9KI2iP03/?img_index=4" target="_blank" class="card-link"></a>
+                <div class="card-img">
+                    <img src="./5.jpg" alt="Post 3">
+                    <div class="overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="card-content">
+                    <p>Postu görmək üçün klik et.</p>
+                    <div class="card-footer">
+                        <span><i class="far fa-heart"></i> Bax</span>
+                        <span>Instagram &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insta-card">
+                <a href="https://www.instagram.com/p/DRq9KI2iP03/?img_index=5" target="_blank" class="card-link"></a>
+                <div class="card-img">
+                    <img src="./7.jpg" alt="Post 4">
+                    <div class="overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="card-content">
+                    <p>Postu görmək üçün klik et.</p>
+                    <div class="card-footer">
+                        <span><i class="far fa-heart"></i> Bax</span>
+                        <span>Instagram &rarr;</span>
+                    </div>
+                </div>
+            </div>
+            <div class="insta-card">
+                <a href="https://www.instagram.com/p/DRrDG8PiEio/" target="_blank" class="card-link"></a>
+                <div class="card-img">
+                    <img src="./8.jpg" alt="Post 4">
+                    <div class="overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="card-content">
+                    <p>Postu görmək üçün klik et.</p>
+                    <div class="card-footer">
+                        <span><i class="far fa-heart"></i> Bax</span>
+                        <span>Instagram &rarr;</span>
+                    </div>
+                </div>
+
+        </div>
+        <div class="insta-card">
+                <a href="https://www.instagram.com/p/DRrA18giDI_/" target="_blank" class="card-link"></a>
+                <div class="card-img">
+                    <img src="./9.jpg" alt="Post 4">
+                    <div class="overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="card-content">
+                    <p>Postu görmək üçün klik et.</p>
+                    <div class="card-footer">
+                        <span><i class="far fa-heart"></i> Bax</span>
+                        <span>Instagram &rarr;</span>
+                    </div>
+                </div>
+        </div>
+        
+    </section>
+
+</body>
+</html>
